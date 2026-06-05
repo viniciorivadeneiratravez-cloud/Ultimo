@@ -1,0 +1,205 @@
+body{
+margin:0;
+overflow:hidden;
+font-family:Arial,sans-serif;
+}
+
+#game{
+position:relative;
+width:5000px;
+height:100vh;
+
+background-image:url("img/fondo.png");
+background-size:cover;
+background-repeat:repeat-x;
+}
+
+/* Nubes */
+#game::before{
+content:"☁️      ☁️          ☁️         ☁️";
+position:absolute;
+top:20px;
+font-size:70px;
+white-space:nowrap;
+animation:nubes 25s linear infinite;
+z-index:1;
+}
+
+@keyframes nubes{
+
+from{
+transform:translateX(-500px);
+}
+
+to{
+transform:translateX(5000px);
+}
+
+}
+
+/* Mario */
+
+#mario{
+position:absolute;
+width:70px;
+height:90px;
+left:100px;
+bottom:50px;
+
+background-image:url("img/mario.png");
+background-size:contain;
+background-repeat:no-repeat;
+background-position:center;
+
+z-index:100;
+}
+
+/* Monedas */
+
+.coin{
+position:absolute;
+width:50px;
+height:50px;
+bottom:180px;
+
+background-image:url("img/coin.png");
+background-size:contain;
+background-repeat:no-repeat;
+background-position:center;
+
+animation:coin 1s infinite linear;
+}
+
+@keyframes coin{
+
+50%{
+transform:scaleX(.2);
+}
+
+}
+
+/* Goombas */
+
+.goomba{
+position:absolute;
+width:65px;
+height:65px;
+bottom:50px;
+
+background-image:url("img/goomba.png");
+background-size:contain;
+background-repeat:no-repeat;
+background-position:center;
+}
+
+/* Tubos */
+
+.pipe{
+position:absolute;
+bottom:50px;
+
+width:90px;
+height:120px;
+
+background:#00aa00;
+
+border:5px solid #006600;
+border-radius:10px;
+}
+
+/* Bandera */
+
+.flag{
+position:absolute;
+bottom:50px;
+left:4700px;
+
+width:10px;
+height:300px;
+
+background:white;
+}
+
+.flag::after{
+content:"🚩";
+
+position:absolute;
+top:0;
+left:10px;
+
+font-size:60px;
+}
+
+/* Castillo */
+
+.castle{
+position:absolute;
+left:4850px;
+bottom:50px;
+
+font-size:180px;
+}
+
+/* Suelo */
+
+.suelo{
+position:absolute;
+bottom:0;
+
+width:5000px;
+height:50px;
+
+background:#2e7d32;
+}
+
+/* Monedas */
+
+#score{
+position:fixed;
+top:20px;
+left:20px;
+
+font-size:30px;
+font-weight:bold;
+
+color:white;
+
+text-shadow:2px 2px 4px black;
+
+z-index:999;
+}
+
+/* Game Over */
+
+#gameover{
+display:none;
+
+position:fixed;
+top:50%;
+left:50%;
+
+transform:translate(-50%,-50%);
+
+background:white;
+
+padding:30px;
+
+border-radius:20px;
+
+font-size:40px;
+
+text-align:center;
+
+box-shadow:0 0 20px black;
+
+z-index:1000;
+}
+
+button{
+padding:12px 20px;
+font-size:20px;
+cursor:pointer;
+border:none;
+border-radius:10px;
+background:#ffcb05;
+}

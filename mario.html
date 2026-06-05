@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mario Bros</title>
+
+<link rel="stylesheet" href="mario.css">
+</head>
+
+<body>
+
+<div id="game">
+
+<div id="score">
+🪙 Monedas: <span id="coins">0</span>
+</div>
+
+<div id="mario"></div>
+
+<div class="coin" style="left:400px;"></div>
+<div class="coin" style="left:700px;"></div>
+<div class="coin" style="left:1000px;"></div>
+<div class="coin" style="left:1300px;"></div>
+<div class="coin" style="left:1600px;"></div>
+<div class="coin" style="left:2200px;"></div>
+<div class="coin" style="left:2800px;"></div>
+<div class="coin" style="left:3400px;"></div>
+
+<div class="goomba" style="left:800px;"></div>
+<div class="goomba" style="left:1800px;"></div>
+<div class="goomba" style="left:3000px;"></div>
+
+<div class="pipe" style="left:1200px;"></div>
+<div class="pipe" style="left:2500px;"></div>
+<div class="pipe" style="left:3800px;"></div>
+
+<div class="flag"></div>
+
+<div class="castle">
+🏰
+</div>
+
+<div class="suelo"></div>
+
+<div id="gameover">
+💀 GAME OVER
+<br><br>
+<button onclick="location.reload()">
+Reiniciar
+</button>
+</div>
+
+</div>
+
+<script src="mario.js"></script>
+
+</body>
+</html>

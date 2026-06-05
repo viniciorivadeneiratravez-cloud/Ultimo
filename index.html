@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto Final</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    font-family:Arial, sans-serif;
+}
+
+.contenedor{
+    text-align:center;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+h1{
+    color:#0f172a;
+    margin-bottom:30px;
+}
+
+button{
+    width:250px;
+    padding:15px;
+    margin:10px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.mario{
+    background:#e74c3c;
+    color:white;
+}
+
+.poke{
+    background:#f1c40f;
+    color:black;
+}
+
+.cubo{
+    background:#3498db;
+    color:white;
+}
+
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+
+<h1>🎮 PROYECTO FINAL JAVASCRIPT</h1>
+
+<button class="mario" onclick="location.href='mario.html'">
+🍄 Juego Mario
+</button>
+
+<br>
+
+<button class="poke" onclick="location.href='pokeapi.html'">
+⚡ PokéAPI
+</button>
+
+<br>
+
+<button class="cubo" onclick="location.href='cubo.html'">
+🧊 Cubo 3D
+</button>
+
+</div>
+
+</body>
+</html>

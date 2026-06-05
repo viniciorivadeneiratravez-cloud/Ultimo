@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PokéAPI - Vinicio Rivadeneira</title>
+
+<style>
+
+body{
+    font-family:Arial, sans-serif;
+    text-align:center;
+    background:linear-gradient(135deg,#74ebd5,#ACB6E5);
+    margin:0;
+    padding:20px;
+}
+
+h1{
+    color:#003366;
+    text-shadow:2px 2px 5px white;
+}
+
+input{
+    width:250px;
+    padding:12px;
+    font-size:18px;
+    border-radius:10px;
+    border:none;
+}
+
+button{
+    padding:12px 20px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:#ffcb05;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#resultado{
+    margin-top:25px;
+    background:white;
+    max-width:800px;
+    margin-left:auto;
+    margin-right:auto;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0px 0px 20px rgba(0,0,0,0.3);
+}
+
+img{
+    margin:10px;
+}
+
+ul{
+    list-style:none;
+    padding:0;
+}
+
+li{
+    margin:5px;
+}
+
+.autor{
+    margin-top:20px;
+    font-weight:bold;
+    color:#003366;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>⚡ BUSCADOR DE POKÉMON ⚡</h1>
+
+<input
+type="text"
+id="pokemon"
+placeholder="Ejemplo: pikachu">
+
+<button onclick="buscarPokemon()">
+Buscar
+</button>
+
+<div id="resultado"></div>
+
+<div class="autor">
+Realizado por Vinicio Rivadeneira - 5to TIC
+</div>
+
+<script>
+
+async function buscarPokemon(){
+
+const nombre =
+document.getElementById("pokemon")
+.value
+.toLowerCase()
+.trim();
+
+if(nombre===""){
+    alert("Ingrese un Pokémon");
+    return;
+}
+
+try{
+
+const respuesta =
+await fetch(
+`https://pokeapi.co/api/v2/pokemon/${nombre}`
+);
+
+const data = await respuesta.json();
+
+document.getElementById("resultado").innerHTML = `
+
+<h2>${data.name.toUpperCase()}</h2>
+
+<img src="${data.sprites.front_default}" width="180">
+
+<img src="${data.sprites.back_default}" width="180">
+
+<img src="${data.sprites.front_shiny}" width="180">
+
+<h3>📋 Información General</h3>
+
+<p><b>🆔 Número:</b> ${data.id}</p>
+
+<p><b>📏 Altura:</b> ${data.height}</p>
+
+<p><b>⚖️ Peso:</b> ${data.weight}</p>
+
+<p><b>🎨 Tipo:</b>
+${data.types.map(
+t => t.type.name
+).join(", ")}
+</p>
+
+<h3>✨ Habilidades</h3>
+
+<ul>
+${data.abilities.map(
+h => `<li>${h.ability.name}</li>`
+).join("")}
+</ul>
+
+<h3>📊 Estadísticas</h3>
+
+<ul>
+${data.stats.map(
+s => `<li>${s.stat.name}: ${s.base_stat}</li>`
+).join("")}
+</ul>
+
+`;
+
+}catch(error){
+
+document.getElementById("resultado").innerHTML = `
+<h2>❌ Pokémon no encontrado</h2>
+<p>Prueba con:</p>
+<p>pikachu</p>
+<p>charizard</p>
+<p>bulbasaur</p>
+<p>squirtle</p>
+<p>gengar</p>
+`;
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
